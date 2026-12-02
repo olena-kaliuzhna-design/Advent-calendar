@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import type { Discovery, Lang } from '../data/types';
 import { tr, categoryName, dateLabel } from '../data/i18n';
 import { config } from '../data/config';
-import DestinationImage from './DestinationImage';
+import DestinationImage, { PhotoCredit } from './DestinationImage';
 import { dur } from '../lib/motion';
 
 export interface DiscoveryHandle { exit: () => Promise<void> }
@@ -50,8 +50,9 @@ const DiscoveryPage = forwardRef<DiscoveryHandle, Props>(function DiscoveryPage(
   return (
     <div ref={root} className="dp" role="dialog" aria-modal="true" aria-label={title}>
       <section className="dp-hero">
-        <DestinationImage d={d} lang={lang} />
+        <DestinationImage d={d} lang={lang} label={false} />
         <div className="dp-shade" />
+        <PhotoCredit p={d.photo} lang={lang} className="credit-hero dp-in" />
         <div className="dp-welcome" aria-hidden="true">
           <span>{tr('welcomeTo', lang)}</span>
           <strong>{d.destination[lang]}</strong>
@@ -84,8 +85,8 @@ const DiscoveryPage = forwardRef<DiscoveryHandle, Props>(function DiscoveryPage(
         <section className="look dp-in">
           <h2 className="eyebrow">{tr('lookCloser', lang)}</h2>
           <figure>
-            <DestinationImage d={d} lang={lang} src={d.lookCloser.image} />
-            <figcaption>{d.lookCloser[lang]}</figcaption>
+            <DestinationImage d={d} lang={lang} detail />
+            <figcaption>{d.lookCloser[lang]}<PhotoCredit p={d.lookCloser.photo} lang={lang} /></figcaption>
           </figure>
         </section>
         <section className="thoughts dp-in">

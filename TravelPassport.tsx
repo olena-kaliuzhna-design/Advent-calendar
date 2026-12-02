@@ -50,6 +50,7 @@ export default function TravelPassport({ lang, discovered, onClose, onOpen }: Pr
             );
           })}
         </div>
+        <p className="pp-credits">{lang === 'en' ? 'Photographs: Wikimedia Commons contributors — author and licence are credited on each day’s page.' : 'Фотографії: автори Wikimedia Commons — автор і ліцензія вказані на сторінці кожного дня.'}</p>
       </div>
     </div>
   );

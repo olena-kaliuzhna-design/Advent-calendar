@@ -2,6 +2,8 @@ export type Lang = 'en' | 'ua';
 export type Category = 'architecture' | 'history' | 'nature' | 'culture' | 'craft' | 'music' | 'tradition' | 'science';
 export type DiscoveryStatus = 'locked' | 'available' | 'discovered';
 
+export interface Photo { file: string; author: string; license: string; licenseUrl: string; page: string; src: string }
+
 export interface Discovery {
   id: string;
   calendarDate: string;          // YYYY-MM-DD
@@ -15,9 +17,10 @@ export interface Discovery {
   subtitleEN: string; subtitleUA: string;
   storyEN: string; storyUA: string;
   factEN: string; factUA: string;
-  lookCloser: { en: string; ua: string; image: string };
+  lookCloser: { en: string; ua: string; image: string; photo: Photo };
   questionEN: string; questionUA: string;
-  image: string;                 // relative to /public — drop the real photo here
+  image: string;                 // local copy, relative to /public (optional — see scripts/download-photos.sh)
+  photo: Photo;                  // the real photo on Wikimedia Commons, with credit
   imageAlt: { en: string; ua: string };
   sourceReferences: string[];
   discoveryStatus: DiscoveryStatus; // default; real status is computed at runtime
