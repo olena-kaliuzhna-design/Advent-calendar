@@ -189,14 +189,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-hi); outli
 .pp-empty { font: italic 500 22px var(--serif); color: #6d6656; }
 .pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px; }
 .stamp { position: relative; aspect-ratio: 3 / 4; border-radius: 4px; padding: 8px; display: flex; flex-direction: column; text-align: left; border: 0; }
-.stamp.got { background: radial-gradient(circle at center, transparent 4px, #fbf7ec 4.5px) -7px -7px / 14px 14px; filter: drop-shadow(0 4px 8px rgba(60,40,10,.25)); color: #1f2a26; }
+.stamp.got { background: none; filter: drop-shadow(0 4px 8px rgba(60,40,10,.25)); color: #1f2a26; isolation: isolate; }
+.stamp.got::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fbf7ec; border-radius: 4px;
+  -webkit-mask: radial-gradient(circle at center, transparent 4px, #000 4.5px) -7px -7px / 14px 14px, linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
+  mask: radial-gradient(circle at center, transparent 4px, #000 4.5px) -7px -7px / 14px 14px, linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat;
+  -webkit-mask-composite: source-over; mask-composite: add; }
 .stamp.got:hover { transform: translateY(-3px) !important; }
 .st-img { position: relative; flex: 1; border-radius: 2px; overflow: hidden; background: #ddd; }
 .st-img .dimg { position: absolute; inset: 0; }
 .st-no { position: absolute; top: 12px; left: 12px; font: 600 18px var(--serif); color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); z-index: 2; }
 .st-name { font: 600 15px/1.15 var(--serif); margin-top: 7px; }
 .st-date { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8a6a35; margin-top: 2px; }
-.stamp.got::after { content: ''; position: absolute; right: -10px; top: 38%; width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(154,111,42,.55); box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(154,111,42,.35); transform: rotate(-14deg); pointer-events: none; }
+.st-mark { position: absolute; right: -4px; top: 34%; width: 118px; max-width: none; height: auto; opacity: .88; mix-blend-mode: multiply; pointer-events: none; z-index: 3; user-select: none; }
 .stamp.empty { border: 1.5px dashed rgba(120,90,40,.3); background: rgba(255,255,255,.2); }
 .stamp.empty .st-no { color: rgba(120,90,40,.45); text-shadow: none; }
 

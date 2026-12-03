@@ -44,6 +44,7 @@ export default function TravelPassport({ lang, discovered, onClose, onOpen }: Pr
                 <span className="st-no">{String(d.dayNumber).padStart(2, '0')}</span>
                 <span className="st-name">{d.destination[lang]}</span>
                 <span className="st-date">{tr('stampedOn', lang)} {fmt(when, lang)}</span>
+                <img className="st-mark" src="stamp/postmark.png" alt="" aria-hidden="true" draggable={false} style={{ transform: `rotate(${-18 + ((d.dayNumber * 29) % 17)}deg)` }} />
               </button>
             ) : (
               <span key={d.id} className="stamp empty" aria-hidden="true"><span className="st-no">{String(d.dayNumber).padStart(2, '0')}</span></span>
