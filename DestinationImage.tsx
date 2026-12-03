@@ -6,11 +6,12 @@ const moodFor: Record<Category, Mood> = { architecture: 'dusk', history: 'mist',
 
 /** Credit line required by the photo's licence. */
 export function PhotoCredit({ p, lang, className = '' }: { p: Photo; lang: Lang; className?: string }) {
+  if (!p.page) return p.author ? <span className={`credit ${className}`}>{lang === 'en' ? 'Photo' : 'Фото'}: {p.author}</span> : null; // no link yet
   return (
     <span className={`credit ${className}`}>
       {lang === 'en' ? 'Photo' : 'Фото'}: {p.author} ·{' '}
       {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a> : p.license} ·{' '}
-      <a href={p.page} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+      <a href={p.page} target="_blank" rel="noopener noreferrer">{/wikimedia/.test(p.page) ? 'Wikimedia Commons' : new URL(p.page).hostname.replace(/^www\./, '')}</a>
     </span>
   );
 }
@@ -29,7 +30,7 @@ export default function DestinationImage({ d, lang, detail = false, small = fals
     <div className={`dimg ${className}`}>
       {!failed && (
         <img key={sources[step]} src={sources[step]} alt={detail ? d.lookCloser[lang] : d.imageAlt[lang]} decoding="async"
-          onLoad={() => setLoaded(true)} onError={() => { setLoaded(false); setStep(s => s + 1); }} style={{ opacity: loaded ? 1 : 0 }} />
+          onLoad={e => { setLoaded(true); const i = e.currentTarget; { const r = i.naturalWidth / i.naturalHeight; if (detail && (r > 2.2 || r < 0.95)) i.classList.add("wide"); } }} onError={() => { setLoaded(false); setStep(s => s + 1); }} style={{ opacity: loaded ? 1 : 0 }} />
       )}
       {!loaded && (
         <div className="dimg-ph" role="img" aria-label={d.imageAlt[lang]}>

@@ -18,7 +18,9 @@ export interface Discovery {
   storyEN: string; storyUA: string;
   factEN: string; factUA: string;
   lookCloser: { en: string; ua: string; image: string; photo: Photo };
+  more?: { en: string; ua: string; photo: Photo }[]; // extra photos under "Look closer"
   questionEN: string; questionUA: string;
+  why?: { en: [string, string][]; ua: [string, string][] }; // optional "Why this place?" points: [title, text]
   image: string;                 // local copy, relative to /public (optional — see scripts/download-photos.sh)
   photo: Photo;                  // the real photo on Wikimedia Commons, with credit
   imageAlt: { en: string; ua: string };

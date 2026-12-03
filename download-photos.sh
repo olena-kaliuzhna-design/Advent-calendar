@@ -7,9 +7,7 @@ UA="Ukraine31AdventCalendar/1.0 (personal gift project)"
 get(){ [ -s "$2" ] && return; echo "→ $2"; curl -sfL -A "$UA" "$1" -o "$2" || echo "   failed: $1"; sleep 1; }
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Gate_Kiev_2018_G1.jpg?width=1920' public/destinations/kyiv-golden-gates.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%97%D0%BD%D0%B8_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%85_%D0%B2%D0%BE%D1%80%D1%96%D1%82_%D1%83_%D0%9A%D0%B8%D1%94%D0%B2%D1%96_03.jpg?width=1920' public/destinations/kyiv-golden-gates-detail.jpg
-get 'https://commons.wikimedia.org/wiki/Special:FilePath/Horses_in_Chernobyl%2C_Ukraine.jpg?width=1920' public/destinations/chornobyl-nature.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Przewalski%E2%80%99s_horse_in_Chernobyl.jpg?width=1920' public/destinations/chornobyl-nature-detail.jpg
-get 'https://commons.wikimedia.org/wiki/Special:FilePath/2016_%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2.jpg?width=1920' public/destinations/chernihiv-spassky-cathedral.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D1%96%D1%94%D0%B2%D1%96_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B8._%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2._%D0%9A%D0%B0%D0%BF%D0%BB%D0%B8%D1%86%D1%8F.jpg?width=1920' public/destinations/chernihiv-spassky-cathedral-detail.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%94%D0%B5%D1%80%D0%B6%D0%BF%D1%80%D0%BE%D0%BC_133.jpg?width=1920' public/destinations/kharkiv-derzhprom.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Display_with_Period_Image_of_Derzhprom_Building_-_Museum_in_Derzhprom_-_Kharkiv_%28Kharkov%29_-_Ukraine_%2830095276488%29.jpg?width=1920' public/destinations/kharkiv-derzhprom-detail.jpg
@@ -23,8 +21,6 @@ get 'https://commons.wikimedia.org/wiki/Special:FilePath/Dnipro-city_Panorama.jp
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Korpus55.jpg?width=1920' public/destinations/dnipro-space-city-detail.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Khortytsia_2021_G7.jpg?width=1920' public/destinations/khortytsia-island.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Zaporizhian_Oak_20230401_%283%29.jpg?width=1920' public/destinations/khortytsia-island-detail.jpg
-get 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9E%D0%BB%D1%8C%D0%B2%D1%96%D1%8F-69d.jpg?width=1920' public/destinations/olbia-ruins.jpg
-get 'https://commons.wikimedia.org/wiki/Special:FilePath/Olbian_dolphin_coins.jpg?width=1920' public/destinations/olbia-ruins-detail.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Pot%C4%9Bmkinovy_schody.jpg?width=1920' public/destinations/odesa-potemkin-stairs.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/Potemkin_stairs%2C_Odessa.jpg?width=1920' public/destinations/odesa-potemkin-stairs-detail.jpg
 get 'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A1%D0%BE%D1%84%D1%96%D1%97%D0%B2%D0%BA%D0%B0_%D0%A3%D0%BC%D0%B0%D0%BD%D1%8C.jpg?width=1920' public/destinations/uman-sofiyivka.jpg

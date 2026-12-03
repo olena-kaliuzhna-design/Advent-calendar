@@ -82,19 +82,33 @@ const DiscoveryPage = forwardRef<DiscoveryHandle, Props>(function DiscoveryPage(
           <h2>{tr('didYouKnow', lang)}</h2>
           <p>{pick('fact')}</p>
         </aside>
+        {d.why && (
+          <section className="why dp-in">
+            <h2 className="eyebrow">{lang === 'en' ? 'Why this place?' : 'Чому саме це місце?'}</h2>
+            <div className="why-grid">
+              {d.why[lang].map(([t, x]) => <div key={t} className="why-item"><h3>{t}</h3><p>{x}</p></div>)}
+            </div>
+          </section>
+        )}
         <section className="look dp-in">
           <h2 className="eyebrow">{tr('lookCloser', lang)}</h2>
           <figure>
             <DestinationImage d={d} lang={lang} detail />
             <figcaption>{d.lookCloser[lang]}<PhotoCredit p={d.lookCloser.photo} lang={lang} /></figcaption>
           </figure>
+          {d.more?.map((m, i) => (
+            <figure key={i} className="look-more">
+              <div className="dimg"><img src={m.photo.src} alt={m[lang]} loading="lazy" /></div>
+              <figcaption>{m[lang]}<PhotoCredit p={m.photo} lang={lang} /></figcaption>
+            </figure>
+          ))}
         </section>
         <section className="thoughts dp-in">
           <h2 className="eyebrow">{tr('yourThoughts', lang)}</h2>
           <p className="q">{pick('question')}</p>
         </section>
         {d.sourceReferences.length > 0 && (
-          <p className="refs dp-in">{lang === 'en' ? 'Sources' : 'Джерела'}: {d.sourceReferences.map((u, i) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">[{i + 1}]</a>)}</p>
+          <p className="refs dp-in">{lang === 'en' ? 'Sources' : 'Джерела'}: {d.sourceReferences.map(u => { const h = new URL(u).hostname.replace(/^www\./, ''); const label = /commons\.wikimedia/.test(h) ? (lang === 'en' ? 'Wikimedia Commons photos' : 'Фото на Wikimedia Commons') : h; return <a key={u} href={u} target="_blank" rel="noopener noreferrer">{label}</a>; })}</p>
         )}
         <nav className="dp-nav dp-in">
           <button className="ghost" onClick={onBack}>← {tr('backToMap', lang)}</button>

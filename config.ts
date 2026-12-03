@@ -4,10 +4,10 @@ export const config = {
   totalDays: 31,
   timezone: 'Europe/Kyiv',
   // true unlocks all 31 days. You can also open the site with #preview at the end of the URL.
-  previewMode: false,
+  previewMode: import.meta.env.VITE_PREVIEW === '1',
   // Force a specific day as "today" for testing (1–31), or null to use the real date.
   currentAvailableDay: null as number | null,
-  storageKey: 'ukraine31-v1',
+  storageKey: import.meta.env.VITE_PREVIEW === '1' ? 'ukraine31-preview' : 'ukraine31-v1',
 };
 
 // The December 31 letter. Edit freely.
